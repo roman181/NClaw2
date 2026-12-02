@@ -76,3 +76,20 @@ This is a working local dashboard/bridge foundation, not a finished autonomous o
 - Do not expose Ollama or the bridge publicly.
 - Local API keys are stored in a device-local config file. Anyone with access to your unlocked Termux account can potentially read them.
 - Uploads and indexed documents remain in the local dashboard folders unless you manually sync them.
+
+
+## Model institution directory
+
+The dashboard now loads `model_institutions.json`, a searchable directory of model families and their attributed institutions. Each entry contains:
+
+- model family / common model-name prefixes
+- institution or research organization
+- country or collaboration scope
+- headquarters / organization location (where applicable)
+- official organization website
+
+Installed Ollama models are matched against family prefixes and display the institution and official website. A model that cannot be confidently matched is labelled "Institution nicht automatisch erkannt" rather than assigned a guessed creator. Community fine-tunes may have a different publisher than their base model; inspect the original model card for exact lineage.
+
+The catalog is a maintained starter directory, not an exhaustive registry of every checkpoint or fine-tune. It intentionally distinguishes model creators from serving/distribution platforms such as Ollama, Hugging Face, LM Studio, and API gateways.
+
+Background model-family reference: [LLM model families](https://llminfo.org/families). Institution names and links in the catalog point to official organization/model sites where available, including OpenAI, Anthropic, Google DeepMind, Meta AI, Alibaba Qwen, DeepSeek, Mistral AI, Microsoft AI, NVIDIA, IBM, Cohere, TII, Z.ai, Moonshot AI, Tencent, Baidu, ByteDance, MiniMax, Xiaomi, AI21, AllenAI, EleutherAI, Hugging Face, Stability AI, Black Forest Labs, OpenBMB, Apple Machine Learning Research, Databricks, BigScience, RWKV, Nous Research, Shanghai AI Laboratory, EuroLLM, and xAI.
