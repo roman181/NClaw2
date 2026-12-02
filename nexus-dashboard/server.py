@@ -20,7 +20,9 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args): print("[NEXUS]", fmt % args)
     def send_headers(self, status=200, typ="application/json; charset=utf-8"):
         self.send_response(status); self.send_header("Content-Type", typ)
-        self.send_header("Access-Control-Allow-Origin", "http://127.0.0.1:8080")
+        origin = self.headers.get("Origin", "")
+        if origin in {"http://127.0.0.1:8080", "http://localhost:8080"}: self.send_header("Access-Control-Allow-Origin", origin)
+        self.send_header("Vary", "Origin")
         self.send_header("Access-Control-Allow-Methods", "GET,POST,OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.end_headers()
