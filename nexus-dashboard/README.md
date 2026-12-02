@@ -1,32 +1,78 @@
 # NEXUS AI Command Center
 
-Mobile-first cyberpunk AI dashboard for the NClaw2 project.
+Mobile-first local AI dashboard for the NClaw2 project. Black/neon-green cyberpunk interface, designed for Android + Termux and desktop browsers.
 
-## Dashboard
+## Current modules
 
-Open `index.html` in a browser or serve this folder locally:
+- **Local models:** Connects to Ollama, lists installed models, and requests model downloads. Ollama models commonly use GGUF internally. For direct .gguf file loading, install a compatible llama.cpp runtime/server separately.
+- **NEXUS chat:** Sends prompts to a selected local Ollama model.
+- **Agent task planning:** Sends a task to the local model and returns a proposed plan. The planner does not automatically make system changes or execute a plan.
+- **File intake:** Uploads text-based files into the local uploads/ folder. Supported text formats are copied into knowledge/ for basic keyword search.
+- **Knowledge search:** Searches indexed text line-by-line. This is a lightweight local index, not embedding/vector RAG yet.
+- **Termux terminal:** Runs commands in workspace/ through a local bridge with a command allowlist and 30-second timeout.
+- **API/provider settings:** Stores local provider keys in nexus.local.json with file permissions restricted to the current Termux user. Keys are not committed to Git.
+- **Update check:** Queries the repository's latest commit. It does not silently overwrite local changes.
+- **Install menu / scripts:** Termux setup and local start scripts.
 
-```bash
-python -m http.server 8080
-```
+## Install on Android (Termux)
 
-Then visit `http://127.0.0.1:8080`.
+Clone the repository (or download it) and enter the dashboard folder:
 
-## Features
+    pkg update -y
+    pkg install git python -y
+    git clone https://github.com/roman181/NClaw2.git
+    cd NClaw2/nexus-dashboard
+    chmod +x install_termux.sh start_termux.sh
+    ./install_termux.sh
+    ./start_termux.sh
 
-- Neon green / black responsive dashboard
-- Model and agent launcher tiles
-- Ollama connection and model-list integration (requires a running Ollama server and compatible CORS settings)
-- Workspace/project list saved in browser localStorage
-- Notes saved locally in browser localStorage
-- File selection preview
-- Safe demo terminal (does not execute OS shell commands)
-- System information page
+Open these local addresses in your Android browser:
 
-## Scope
+- Dashboard: http://127.0.0.1:8080
+- Local bridge: http://127.0.0.1:8765/api/health
 
-This is a web UI prototype. Provider tiles are launch placeholders until integrations and credentials are configured. Native GGUF runtime management, shell execution, RAG indexing, and full agent orchestration require backend/native services.
+The start script launches the dashboard and local bridge. Stop with Ctrl+C.
 
-## Safety
+## Ollama
 
-Do not expose an unauthenticated Ollama server to the public internet. Configure firewall and access controls before enabling network access.
+Install and start Ollama separately, then make sure it listens on 127.0.0.1:11434. The bridge calls Ollama server-side, so the browser does not need direct cross-origin access to Ollama.
+
+Example model pull in Ollama:
+
+    ollama pull qwen2.5:3b
+
+Use the dashboard's Model page to list and pull additional models. Large models can consume substantial storage, memory, battery and data. Check model requirements before downloading.
+
+## Terminal safety
+
+The bridge binds to loopback only (127.0.0.1). Its terminal accepts only an explicit allowlist of commands and runs them in the dashboard's workspace/ directory. This is a practical local development terminal, not a full unrestricted shell. Never change the bind address to 0.0.0.0 or expose port 8765 to the internet without adding authentication and stronger isolation.
+
+Allowed command names currently include: pwd, ls, cat (relative workspace files only), mkdir, git, python, python3, pip, echo, date, whoami, and uname. The process has the same permissions as the Termux user, so keep the device's Termux environment protected.
+
+## API endpoints
+
+The local bridge exposes:
+
+- GET /api/health
+- GET /api/models
+- GET /api/config (API-key values are masked)
+- GET /api/knowledge
+- GET /api/update
+- POST /api/config
+- POST /api/model/pull
+- POST /api/chat
+- POST /api/agent/task
+- POST /api/upload
+- POST /api/knowledge/search
+- POST /api/terminal
+
+## Scope and next integration points
+
+This is a working local dashboard/bridge foundation, not a finished autonomous operating system. Full task execution with approval gates, embedding-based RAG, direct llama.cpp GGUF management, provider-specific cloud adapters, background service supervision, and authenticated remote access are separate integrations. Agent task planning is intentionally read-only at this stage.
+
+## Security notes
+
+- Do not commit nexus.local.json, provider API keys, private files, or model weights.
+- Do not expose Ollama or the bridge publicly.
+- Local API keys are stored in a device-local config file. Anyone with access to your unlocked Termux account can potentially read them.
+- Uploads and indexed documents remain in the local dashboard folders unless you manually sync them.
