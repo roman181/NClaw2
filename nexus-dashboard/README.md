@@ -9,9 +9,9 @@ Mobile-first local AI dashboard for the NClaw2 project. Black/neon-green cyberpu
 - **Agent task planning:** Sends a task to the local model and returns a proposed plan. The planner does not automatically make system changes or execute a plan.
 - **File intake:** Uploads text-based files into the local uploads/ folder. Supported text formats are copied into knowledge/ for basic keyword search.
 - **Knowledge search:** Searches indexed text line-by-line. This is a lightweight local index, not embedding/vector RAG yet.
-- **Termux terminal:** Runs commands in workspace/ through a local bridge with a command allowlist and 30-second timeout.
-- **API/provider settings:** Stores local provider keys in nexus.local.json with file permissions restricted to the current Termux user. Keys are not committed to Git.
-- **Update check:** Queries the repository's latest commit. It does not silently overwrite local changes.
+- **Termux terminal:** Runs a small set of non-shell workspace operations (pwd, ls, cat, mkdir, echo, date, whoami, uname). Python, pip, arbitrary git commands and shell execution are not exposed. Paths are resolved and confined to workspace/.
+- **API/provider settings:** Stores local provider keys in nexus.local.json with file permissions restricted to the current Termux user. Empty key fields preserve saved keys. Ollama URL is restricted to loopback.
+- **Update check:** Queries the latest commit for the checked-out Git branch (or NEXUS_UPDATE_BRANCH). It does not silently overwrite local changes.
 - **Install menu / scripts:** Termux setup and local start scripts.
 
 ## Install on Android (Termux)
@@ -47,7 +47,7 @@ Use the dashboard's Model page to list and pull additional models. Large models 
 
 The bridge binds to loopback only (127.0.0.1). Its terminal accepts only an explicit allowlist of commands and runs them in the dashboard's workspace/ directory. This is a practical local development terminal, not a full unrestricted shell. Never change the bind address to 0.0.0.0 or expose port 8765 to the internet without adding authentication and stronger isolation.
 
-Allowed command names currently include: pwd, ls, cat (relative workspace files only), mkdir, git, python, python3, pip, echo, date, whoami, and uname. The process has the same permissions as the Termux user, so keep the device's Termux environment protected.
+Allowed workspace operations are pwd, ls, cat (relative workspace files only, max 100 KB), mkdir, echo, date, whoami, and uname. There is no arbitrary shell, Python, pip, or Git command execution. The bridge still runs as the Termux user, so keep the device's Termux environment protected.
 
 ## API endpoints
 
