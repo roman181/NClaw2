@@ -9,6 +9,7 @@ import platform
 import subprocess
 import urllib.parse
 import urllib.request
+import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -61,8 +62,10 @@ def workspace_path(raw):
     candidate = pathlib.Path(raw)
     if candidate.is_absolute() or ".." in candidate.parts:
         raise ValueError("Nur relative Workspace-Pfade ohne .. erlaubt")
-    resolved = (WORKSPACE / candidate).resolve()
-    resolved.relative_to(WORKSPACE.resolve())
+    workspace_root = WORKSPACE.resolve()
+    workspace_root.relative_to(ROOT.resolve())
+    resolved = (workspace_root / candidate).resolve()
+    resolved.relative_to(workspace_root)
     return resolved
 
 class Handler(BaseHTTPRequestHandler):
@@ -109,6 +112,8 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/config":
             c = read_config()
             keys = c.get("api_keys", {})
+            if not isinstance(keys, dict):
+                keys = {}
             c["api_keys"] = {k: ("configured" if v else "") for k, v in keys.items()}
             return self.json(c)
         if path == "/api/models":
@@ -170,7 +175,10 @@ class Handler(BaseHTTPRequestHandler):
                 incoming = d.get("api_keys", {})
                 if incoming is not None and not isinstance(incoming, dict):
                     return self.json({"error": "api_keys muss ein Objekt sein"}, 400)
-                keys = old.setdefault("api_keys", {})
+                keys = old.get("api_keys")
+                if not isinstance(keys, dict):
+                    keys = {}
+                    old["api_keys"] = keys
                 for key in ("openai", "anthropic", "google"):
                     value = incoming.get(key) if isinstance(incoming, dict) else None
                     if value is not None and str(value).strip():
@@ -232,7 +240,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.json({"error": "Nur unterstützte Textdateien: " + ", ".join(sorted(TEXT_EXTENSIONS))}, 415)
             dest = UPLOADS / name
             if dest.exists():
-                dest = UPLOADS / (dest.stem + "_" + __import__("uuid").uuid4().hex[:8] + dest.suffix)
+                dest = UPLOADS / (dest.stem + "_" + uuid.uuid4().hex[:8] + dest.suffix)
             try:
                 dest.write_text(content, "utf-8")
                 indexed = pathlib.Path(name).suffix.lower() in TEXT_EXTENSIONS
