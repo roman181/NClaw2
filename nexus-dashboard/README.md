@@ -22,7 +22,7 @@ Clone the repository (or download it) and enter the dashboard folder:
     pkg install git python -y
     git clone https://github.com/roman181/NClaw2.git
     cd NClaw2/nexus-dashboard
-    chmod +x install_termux.sh start_termux.sh
+    chmod +x install_termux.sh start_termux.sh update_termux.sh
     ./install_termux.sh
     ./start_termux.sh
 
@@ -31,7 +31,7 @@ Open these local addresses in your Android browser:
 - Dashboard: http://127.0.0.1:8080
 - Local bridge: http://127.0.0.1:8765/api/health
 
-The start script launches the dashboard and local bridge. Stop with Ctrl+C.
+The start script launches the dashboard and local bridge. Stop with Ctrl+C. To update safely, run ./update_termux.sh; it refuses to pull when tracked local changes are present and uses a fast-forward-only update.
 
 ## Ollama
 
