@@ -18,18 +18,18 @@ def read_config():
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args): print("[NEXUS]", fmt % args)
-    def headers(self, status=200, typ="application/json; charset=utf-8"):
+    def send_headers(self, status=200, typ="application/json; charset=utf-8"):
         self.send_response(status); self.send_header("Content-Type", typ)
         self.send_header("Access-Control-Allow-Origin", "http://127.0.0.1:8080")
         self.send_header("Access-Control-Allow-Methods", "GET,POST,OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.end_headers()
     def json(self, data, status=200):
-        self.headers(status); self.wfile.write(json.dumps(data, ensure_ascii=False).encode())
+        self.send_headers(status); self.wfile.write(json.dumps(data, ensure_ascii=False).encode())
     def body(self):
-        n = min(int(self.headers_in.get("Content-Length", "0")), 8_000_000)
+        n = min(int(self.headers.get("Content-Length", "0")), 8_000_000)
         return json.loads(self.rfile.read(n) or b"{}")
-    def do_OPTIONS(self): self.headers(204)
+    def do_OPTIONS(self): self.send_headers(204)
     def do_GET(self):
         path = self.path.split("?",1)[0]
         if path == "/api/health": return self.json({"ok": True, "service":"NEXUS local bridge"})
