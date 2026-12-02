@@ -1,0 +1,420 @@
+{
+  "catalog_version": "1.0",
+  "updated": "2026-12-02",
+  "note": "Organization attribution by model family. Ollama, Hugging Face, LM Studio and API gateways are deployment/distribution providers, not necessarily model creators. For ambiguous or community fine-tunes, verify the original model card.",
+  "families": [
+    {
+      "family": "GPT",
+      "organization": "OpenAI",
+      "country": "USA",
+      "hq": "San Francisco, California",
+      "website": "https://openai.com",
+      "models": [
+        "gpt",
+        "gpt-oss",
+        "whisper",
+        "clip",
+        "dall-e"
+      ]
+    },
+    {
+      "family": "Claude",
+      "organization": "Anthropic",
+      "country": "USA",
+      "hq": "San Francisco, California",
+      "website": "https://anthropic.com",
+      "models": [
+        "claude"
+      ]
+    },
+    {
+      "family": "Gemini / Gemma",
+      "organization": "Google DeepMind",
+      "country": "USA / UK",
+      "hq": "Mountain View, California / London",
+      "website": "https://deepmind.google",
+      "models": [
+        "gemini",
+        "gemma",
+        "paligemma",
+        "t5",
+        "bert"
+      ]
+    },
+    {
+      "family": "Llama",
+      "organization": "Meta",
+      "country": "USA",
+      "hq": "Menlo Park, California",
+      "website": "https://ai.meta.com",
+      "models": [
+        "llama",
+        "llama3",
+        "llama4",
+        "codellama",
+        "llava"
+      ]
+    },
+    {
+      "family": "Qwen",
+      "organization": "Alibaba Cloud (Qwen team)",
+      "country": "China",
+      "hq": "Hangzhou, Zhejiang",
+      "website": "https://qwenlm.github.io",
+      "models": [
+        "qwen",
+        "qwq",
+        "qwen2",
+        "qwen3",
+        "qwen3.5"
+      ]
+    },
+    {
+      "family": "DeepSeek",
+      "organization": "DeepSeek",
+      "country": "China",
+      "hq": "Hangzhou, Zhejiang",
+      "website": "https://www.deepseek.com",
+      "models": [
+        "deepseek",
+        "deepseek-r"
+      ]
+    },
+    {
+      "family": "Mistral / Mixtral",
+      "organization": "Mistral AI",
+      "country": "France",
+      "hq": "Paris",
+      "website": "https://mistral.ai",
+      "models": [
+        "mistral",
+        "mixtral",
+        "ministral",
+        "codestral",
+        "pixtral",
+        "devstral"
+      ]
+    },
+    {
+      "family": "Phi",
+      "organization": "Microsoft",
+      "country": "USA",
+      "hq": "Redmond, Washington",
+      "website": "https://www.microsoft.com/ai",
+      "models": [
+        "phi",
+        "phi3",
+        "phi4"
+      ]
+    },
+    {
+      "family": "Nemotron",
+      "organization": "NVIDIA",
+      "country": "USA",
+      "hq": "Santa Clara, California",
+      "website": "https://www.nvidia.com/en-us/ai/",
+      "models": [
+        "nemotron"
+      ]
+    },
+    {
+      "family": "Granite",
+      "organization": "IBM",
+      "country": "USA",
+      "hq": "Armonk, New York",
+      "website": "https://www.ibm.com/granite",
+      "models": [
+        "granite"
+      ]
+    },
+    {
+      "family": "Command / Aya",
+      "organization": "Cohere",
+      "country": "Canada",
+      "hq": "Toronto, Ontario",
+      "website": "https://cohere.com",
+      "models": [
+        "command",
+        "aya",
+        "c4ai"
+      ]
+    },
+    {
+      "family": "Falcon",
+      "organization": "Technology Innovation Institute (TII)",
+      "country": "United Arab Emirates",
+      "hq": "Abu Dhabi",
+      "website": "https://www.tii.ae",
+      "models": [
+        "falcon"
+      ]
+    },
+    {
+      "family": "GLM / ChatGLM",
+      "organization": "Z.ai (Zhipu AI)",
+      "country": "China",
+      "hq": "Beijing",
+      "website": "https://z.ai",
+      "models": [
+        "glm",
+        "chatglm",
+        "zai"
+      ]
+    },
+    {
+      "family": "Kimi",
+      "organization": "Moonshot AI",
+      "country": "China",
+      "hq": "Beijing",
+      "website": "https://www.moonshot.ai",
+      "models": [
+        "kimi",
+        "moonshot"
+      ]
+    },
+    {
+      "family": "Hunyuan",
+      "organization": "Tencent",
+      "country": "China",
+      "hq": "Shenzhen, Guangdong",
+      "website": "https://hunyuan.tencent.com",
+      "models": [
+        "hunyuan",
+        "hy"
+      ]
+    },
+    {
+      "family": "ERNIE",
+      "organization": "Baidu",
+      "country": "China",
+      "hq": "Beijing",
+      "website": "https://yiyan.baidu.com",
+      "models": [
+        "ernie",
+        "wenxin"
+      ]
+    },
+    {
+      "family": "Seed / Doubao",
+      "organization": "ByteDance",
+      "country": "China",
+      "hq": "Beijing",
+      "website": "https://seed.bytedance.com",
+      "models": [
+        "seed",
+        "doubao",
+        "deepseek-r1-distill-qwen"
+      ]
+    },
+    {
+      "family": "MiniMax",
+      "organization": "MiniMax",
+      "country": "China",
+      "hq": "Shanghai",
+      "website": "https://www.minimax.io",
+      "models": [
+        "minimax",
+        "abab"
+      ]
+    },
+    {
+      "family": "MiMo",
+      "organization": "Xiaomi",
+      "country": "China",
+      "hq": "Beijing",
+      "website": "https://mimo.xiaomi.com",
+      "models": [
+        "mimo"
+      ]
+    },
+    {
+      "family": "Jamba",
+      "organization": "AI21 Labs",
+      "country": "Israel",
+      "hq": "Tel Aviv",
+      "website": "https://www.ai21.com",
+      "models": [
+        "jamba",
+        "jurassic"
+      ]
+    },
+    {
+      "family": "OLMo / Molmo",
+      "organization": "Allen Institute for AI (Ai2)",
+      "country": "USA",
+      "hq": "Seattle, Washington",
+      "website": "https://allenai.org",
+      "models": [
+        "olmo",
+        "molmo"
+      ]
+    },
+    {
+      "family": "Pythia",
+      "organization": "EleutherAI",
+      "country": "International research collective",
+      "hq": "Distributed",
+      "website": "https://www.eleuther.ai",
+      "models": [
+        "pythia"
+      ]
+    },
+    {
+      "family": "SmolLM",
+      "organization": "Hugging Face",
+      "country": "USA / France",
+      "hq": "New York / Paris",
+      "website": "https://huggingface.co",
+      "models": [
+        "smollm",
+        "smol"
+      ]
+    },
+    {
+      "family": "Yi",
+      "organization": "01.AI",
+      "country": "China",
+      "hq": "Beijing",
+      "website": "https://www.lingyiwanwu.com",
+      "models": [
+        "yi-",
+        "yi1"
+      ]
+    },
+    {
+      "family": "StableLM / Stable Diffusion",
+      "organization": "Stability AI",
+      "country": "United Kingdom",
+      "hq": "London",
+      "website": "https://stability.ai",
+      "models": [
+        "stablelm",
+        "stable-diffusion",
+        "sdxl"
+      ]
+    },
+    {
+      "family": "FLUX",
+      "organization": "Black Forest Labs",
+      "country": "Germany",
+      "hq": "Freiburg im Breisgau",
+      "website": "https://blackforestlabs.ai",
+      "models": [
+        "flux"
+      ]
+    },
+    {
+      "family": "MiniCPM",
+      "organization": "OpenBMB (THU / ModelBest research collaboration)",
+      "country": "China",
+      "hq": "Beijing",
+      "website": "https://openbmb.cn",
+      "models": [
+        "minicpm"
+      ]
+    },
+    {
+      "family": "OpenELM",
+      "organization": "Apple",
+      "country": "USA",
+      "hq": "Cupertino, California",
+      "website": "https://machinelearning.apple.com",
+      "models": [
+        "openelm"
+      ]
+    },
+    {
+      "family": "DBRX",
+      "organization": "Databricks / Mosaic Research",
+      "country": "USA",
+      "hq": "San Francisco, California",
+      "website": "https://www.databricks.com",
+      "models": [
+        "dbrx",
+        "mpt"
+      ]
+    },
+    {
+      "family": "BLOOM",
+      "organization": "BigScience research workshop (Hugging Face-led)",
+      "country": "International research collaboration",
+      "hq": "Distributed",
+      "website": "https://bigscience.huggingface.co",
+      "models": [
+        "bloom"
+      ]
+    },
+    {
+      "family": "RWKV",
+      "organization": "RWKV project / RWKV Foundation",
+      "country": "International",
+      "hq": "Distributed",
+      "website": "https://www.rwkv.com",
+      "models": [
+        "rwkv"
+      ]
+    },
+    {
+      "family": "Hermes",
+      "organization": "Nous Research",
+      "country": "USA",
+      "hq": "Distributed / USA",
+      "website": "https://nousresearch.com",
+      "models": [
+        "hermes"
+      ]
+    },
+    {
+      "family": "InternLM",
+      "organization": "Shanghai AI Laboratory",
+      "country": "China",
+      "hq": "Shanghai",
+      "website": "https://internlm.org",
+      "models": [
+        "internlm"
+      ]
+    },
+    {
+      "family": "EuroLLM",
+      "organization": "EuroLLM research consortium",
+      "country": "European Union",
+      "hq": "European research partners",
+      "website": "https://eurollm.io",
+      "models": [
+        "eurollm"
+      ]
+    },
+    {
+      "family": "Grok",
+      "organization": "xAI",
+      "country": "USA",
+      "hq": "San Francisco, California",
+      "website": "https://x.ai",
+      "models": [
+        "grok"
+      ]
+    },
+    {
+      "family": "Veo / Imagen",
+      "organization": "Google DeepMind",
+      "country": "USA / UK",
+      "hq": "Mountain View / London",
+      "website": "https://deepmind.google",
+      "models": [
+        "veo",
+        "imagen"
+      ]
+    },
+    {
+      "family": "Whisper / CLIP",
+      "organization": "OpenAI",
+      "country": "USA",
+      "hq": "San Francisco, California",
+      "website": "https://openai.com",
+      "models": [
+        "whisper",
+        "clip"
+      ]
+    }
+  ]
+}
