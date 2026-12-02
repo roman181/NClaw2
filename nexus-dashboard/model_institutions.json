@@ -12,8 +12,6 @@
       "models": [
         "gpt",
         "gpt-oss",
-        "whisper",
-        "clip",
         "dall-e"
       ]
     },
@@ -36,9 +34,7 @@
       "models": [
         "gemini",
         "gemma",
-        "paligemma",
-        "t5",
-        "bert"
+        "paligemma"
       ]
     },
     {
@@ -51,8 +47,7 @@
         "llama",
         "llama3",
         "llama4",
-        "codellama",
-        "llava"
+        "codellama"
       ]
     },
     {
@@ -202,8 +197,7 @@
       "website": "https://seed.bytedance.com",
       "models": [
         "seed",
-        "doubao",
-        "deepseek-r1-distill-qwen"
+        "doubao"
       ]
     },
     {
@@ -414,6 +408,17 @@
       "models": [
         "whisper",
         "clip"
+      ]
+    },
+    {
+      "family": "T5 / BERT",
+      "organization": "Google Research",
+      "country": "USA",
+      "hq": "Mountain View, California",
+      "website": "https://research.google",
+      "models": [
+        "t5",
+        "bert"
       ]
     }
   ]
